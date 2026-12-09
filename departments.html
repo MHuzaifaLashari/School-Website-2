@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departments | SMIU University</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left"><span>📞 (021) 111-11-1885</span><span>✉️ info@smiu.edu.pk</span></div>
+            <div class="top-bar-right"><a href="lms.html">LMS</a>
+                <a href="#">CMS</a>
+                <a href="#">Library</a>
+                <a href="#">Careers</a></div>
+        </div>
+    </div>
+    <header class="header">
+        <nav class="navbar container">
+            <a href="index.html" class="nav-logo"><div class="logo-icon">S</div><span>SMIU University</span></a>
+            <div class="nav-actions" id="navActions"></div>
+        </nav>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Departments</h2>
+                <p>Academic departments offering diverse programs.</p>
+            </div>
+            <div class="departments-grid" id="departmentsGrid"></div>
+        </div>
+    </section>
+
+    <script src="app.js"></script>
+    <script src="router.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            App.load();
+            const actions = document.getElementById("navActions");
+            const user = App.getCurrentUser();
+            if (user) {
+                actions.innerHTML = `
+                    <a href="dashboard.html" class="btn btn-sm btn-outline">Dashboard</a>
+                    <button class="btn btn-sm btn-danger" onclick="App.logout()">Sign Out</button>
+                `;
+            } else {
+                actions.innerHTML = '<a href="login.html" class="btn btn-sm btn-outline">Sign In</a>';
+            }
+            renderDepartments();
+        });
+
+        function renderDepartments() {
+            const container = document.getElementById("departmentsGrid");
+            const depts = App.getDepartments();
+            container.innerHTML = depts.map(d => `
+                <div class="dept-card" onclick="location.href='departments.html?id=${d.id}'">
+                    <span class="dept-icon">${d.icon}</span>
+                    <h3>${d.name}</h3>
+                    <span style="font-size:0.85rem;color:var(--gray);">${d.code}</span>
+                    <p style="margin-top:0.5rem;font-size:0.9rem;color:var(--gray);">${d.description}</p>
+                </div>
+            `).join("");
+        }
+    </script>
+</body>
+</html>

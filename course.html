@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course | SMIU University</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left"><span>📞 (021) 111-11-1885</span><span>✉️ info@smiu.edu.pk</span></div>
+            <div class="top-bar-right"><a href="#">LMS</a><a href="#">CMS</a><a href="#">Library</a><a href="#">Careers</a></div>
+        </div>
+    </div>
+    <header class="header">
+        <nav class="navbar container">
+            <a href="lms.html" class="nav-logo"><div class="logo-icon">S</div><span>SMIU LMS</span></a>
+            <div class="nav-actions" id="navActions"></div>
+        </nav>
+    </header>
+    <div class="container">
+        <div class="lms-layout">
+            <aside class="course-sidebar">
+                <div class="course-header"><h3 id="courseTitle">Course Title</h3><p id="courseInstructor">Instructor</p></div>
+                <div class="modules-list" id="modulesList"></div>
+            </aside>
+            <main class="course-main">
+                <div class="lesson-view" id="lessonView">
+                    <div class="lesson-breadcrumb" id="lessonBreadcrumb"></div>
+                    <h1 id="lessonTitle">Lesson Title</h1>
+                    <div class="video-placeholder" id="videoPlaceholder">▶ Video Lecture</div>
+                    <div class="lesson-description" id="lessonDescription"></div>
+                    <div class="lesson-actions" id="lessonActions"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="router.js"></script>
+    <script>
+        let currentCourse = null;
+        let currentModuleId = null;
+        let currentLessonId = null;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            App.load();
+            const user = App.getCurrentUser();
+            document.getElementById("navActions").innerHTML = user
+                ? `<a href="dashboard.html" class="btn btn-sm btn-outline">Dashboard</a><button class="btn btn-sm btn-danger" onclick="App.logout()">Sign Out</button>`
+                : '<a href="login.html" class="btn btn-sm btn-outline">Sign In</a>';
+            const courseId = parseInt(App.getUrlParam("id"));
+            if (!courseId) { window.location.href = "lms.html"; return; }
+            currentCourse = App.getCourse(courseId);
+            if (!currentCourse) { window.location.href = "lms.html"; return; }
+            document.getElementById("courseTitle").textContent = currentCourse.title;
+            document.getElementById("courseInstructor").textContent = "By " + currentCourse.instructor;
+            renderModules();
+            const user = App.getCurrentUser();
+            if (user && user.role === "student") {
+                const enrollment = App.getEnrollments(user.id).find(e => e.courseId === currentCourse.id);
+                if (!enrollment) App.enroll(user.id, currentCourse.id);
+            }
+        });
+
+        function renderModules() {
+            const container = document.getElementById("modulesList");
+            if (!currentCourse || !currentCourse.modules || currentCourse.modules.length === 0) {
+                container.innerHTML = '<div class="empty-state" style="padding:1rem;"><div class="empty-icon" style="font-size:2rem;">📭</div><p>No modules available.</p></div>';
+                return;
+            }
+            container.innerHTML = currentCourse.modules.map(module => `
+                <div class="module-item">
+                    <div class="module-header" onclick="toggleModule(${module.id})" id="moduleHeader${module.id}">
+                        <h4>${module.title}</h4>
+                        <span class="module-toggle" id="moduleToggle${module.id}">▾</span>
+                    </div>
+                    <div class="module-content" id="moduleContent${module.id}">
+                        ${module.lessons.map(lesson => `
+                            <div class="lesson-item" onclick="openLesson(${module.id}, ${lesson.id})" id="lesson${lesson.id}">
+                                <span class="lesson-title">${lesson.title}</span>
+                                <span class="lesson-meta">${lesson.duration}</span>
+                            </div>
+                        `).join("")}
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function toggleModule(moduleId) {
+            const content = document.getElementById("moduleContent" + moduleId);
+            const toggle = document.getElementById("moduleToggle" + moduleId);
+            const header = document.getElementById("moduleHeader" + moduleId);
+            const isExpanded = content.classList.contains("expanded");
+            if (isExpanded) {
+                content.classList.remove("expanded");
+                toggle.textContent = "▾";
+                header.classList.remove("active");
+            } else {
+                content.classList.add("expanded");
+                toggle.textContent = "▸";
+                header.classList.add("active");
+            }
+        }
+
+        function openLesson(moduleId, lessonId) {
+            currentModuleId = moduleId;
+            currentLessonId = lessonId;
+            const module = currentCourse.modules.find(m => m.id === moduleId);
+            const lesson = module.lessons.find(l => l.id === lessonId);
+            document.querySelectorAll(".lesson-item").forEach(el => el.classList.remove("active"));
+            document.getElementById("lesson" + lessonId).classList.add("active");
+            document.getElementById("lessonBreadcrumb").textContent = currentCourse.title + " > " + module.title + " > " + lesson.title;
+            document.getElementById("lessonTitle").textContent = lesson.title;
+            document.getElementById("lessonDescription").textContent = "This is the lesson content for: " + lesson.title + ". Duration: " + lesson.duration + ". Watch the video lecture above to complete this lesson.";
+            document.getElementById("lessonActions").innerHTML = `
+                <button class="btn btn-success" onclick="completeLesson(${lessonId})">Mark Complete</button>
+                <button class="btn btn-outline" onclick="window.location.href='lms.html'">Back to LMS</button>
+            `;
+        }
+
+        function completeLesson(lessonId) {
+            const user = App.getCurrentUser();
+            if (!user) return;
+            const progress = App.markLessonCompleted(user.id, currentCourse.id, lessonId);
+            document.getElementById("lesson" + lessonId).classList.add("completed");
+            App.showAlert("authAlert", "Lesson marked complete! Progress: " + progress + "%", "success");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | SMIU University</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left"><span>📞 (021) 111-11-1885</span><span>✉️ info@smiu.edu.pk</span></div>
+            <div class="top-bar-right"><a href="lms.html">LMS</a>
+                <a href="#">CMS</a>
+                <a href="#">Library</a>
+                <a href="#">Careers</a></div>
+        </div>
+    </div>
+    <header class="header">
+        <nav class="navbar container">
+            <a href="index.html" class="nav-logo"><div class="logo-icon">S</div><span>SMIU University</span></a>
+            <div class="nav-actions" id="navActions"></div>
+        </nav>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>About SMIU University</h2>
+                <p>One of the oldest institutions in South Asia.</p>
+            </div>
+            <div class="cards-grid">
+                <div class="info-card">
+                    <h3>History</h3>
+                    <p>Sindh Madressatul Islam University started as a school in 1885, became a college in 1943, and was chartered as a university in February 2012.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Vice Chancellor's Message</h3>
+                    <p>We are committed to producing wise persons, visionary leaders, and educationists who serve the nation with distinction.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Statuary Bodies</h3>
+                    <p>Governed by Senate, Syndicate, Academic Council, and Board of Faculties ensuring academic excellence.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Future Projects</h3>
+                    <p>Expanding with new campuses, research centers, and modern facilities for higher education in Pakistan.</p>
+                </div>
+            </div>
+        </div>
+    <script src="app.js"></script>
+    <script src="router.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            App.load();
+            const actions = document.getElementById("navActions");
+            const user = App.getCurrentUser();
+            if (user) {
+                actions.innerHTML = `
+                    <a href="dashboard.html" class="btn btn-sm btn-outline">Dashboard</a>
+                    <button class="btn btn-sm btn-danger" onclick="App.logout()">Sign Out</button>
+                `;
+            } else {
+                actions.innerHTML = '<a href="login.html" class="btn btn-sm btn-outline">Sign In</a>';
+            }
+        });
+    </script>
+    </section>
+</body>
+</html>

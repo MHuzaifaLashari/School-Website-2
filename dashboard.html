@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | SMIU University</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left"><span>📞 (021) 111-11-1885</span><span>✉️ info@smiu.edu.pk</span></div>
+            <div class="top-bar-right"><a href="#">LMS</a><a href="#">CMS</a><a href="#">Library</a><a href="#">Careers</a></div>
+        </div>
+    </div>
+    <header class="header">
+        <nav class="navbar container">
+            <a href="dashboard.html" class="nav-logo"><div class="logo-icon">S</div><span>SMIU Dashboard</span></a>
+            <div class="nav-actions">
+                <button class="btn btn-sm btn-danger" onclick="App.logout()">Sign Out</button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="dashboard-grid">
+            <aside class="sidebar">
+                <div class="user-profile">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <div class="user-info">
+                        <h4 id="userName">User</h4>
+                        <p id="userRole">student</p>
+                    </div>
+                </div>
+                <nav class="sidebar-nav">
+                    <a href="#" onclick="renderSection('enrolled')">My Courses</a>
+                    <a href="#" onclick="renderSection('catalog')">Browse Catalog</a>
+                    <a href="#" onclick="renderSection('grades')">Grades</a>
+                    <a href="about.html">About</a>
+                </nav>
+            </aside>
+            <main class="main-content">
+                <section id="sectionEnrolled" style="display:none;">
+                    <div class="welcome-card">
+                        <h2>Welcome back, <span id="dashboardName"></span>!</h2>
+                        <p>Here's your learning progress.</p>
+                        <div class="progress-stats">
+                            <div class="stat-box">
+                                <h4 id="statEnrolled">0</h4>
+                                <p>Enrolled</p>
+                            </div>
+                            <div class="stat-box">
+                                <h4 id="statCompleted">0</h4>
+                                <p>Completed</p>
+                            </div>
+                            <div class="stat-box">
+                                <h4 id="statAvg">0%</h4>
+                                <p>Avg Progress</p>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 style="margin-bottom:1rem; color:var(--dark);">My Enrolled Courses</h3>
+                    <div class="enrolled-grid" id="enrolledList"></div>
+                </section>
+
+                <section id="sectionCatalog" style="display:none;">
+                    <h3 style="margin-bottom:1rem; color:var(--dark);">Course Catalog</h3>
+                    <div class="course-grid" id="catalogList"></div>
+                </section>
+
+                <section id="sectionGrades" style="display:none;">
+                    <h3 style="margin-bottom:1rem; color:var(--dark);">My Grades</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Course</th>
+                                    <th>Progress</th>
+                                    <th>Grade</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="gradesBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    <script src="app.js"></script>
+    <script src="router.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            App.load();
+            if (!App.isAuthenticated()) {
+                window.location.href = "login.html";
+                return;
+            }
+            const user = App.getCurrentUser();
+            document.getElementById("userName").textContent = user.name;
+            document.getElementById("userRole").textContent = user.role;
+            document.getElementById("userAvatar").textContent = user.name.charAt(0).toUpperCase();
+            document.getElementById("dashboardName").textContent = user.name;
+            renderSection("enrolled");
+        });
+
+        function renderSection(section) {
+            document.querySelectorAll("main section").forEach(s => s.style.display = "none");
+            document.getElementById("section" + section.charAt(0).toUpperCase() + section.slice(1)).style.display = "block";
+        function renderEnrolled() {
+            const user = App.getCurrentUser();
+            const enrollments = App.getEnrollments(user.id);
+            const container = document.getElementById("enrolledList");
+            document.getElementById("statEnrolled").textContent = enrollments.length;
+            if (enrollments.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-icon">📭</div><p>No enrolled courses.</p></div>';
+                return;
+            }
+            let totalProgress = 0;
+            let completed = 0;
+            container.innerHTML = enrollments.map(en => {
+                const course = App.getCourse(en.courseId);
+                if (!course) return "";
+                totalProgress += en.progress;
+                if (en.progress >= 100) completed++;
+                return `
+                    <div class="course-item">
+                        <div class="course-icon">${course.image}</div>
+                        <div class="course-item-info">
+                            <h4>${course.title}</h4>
+                            <p>${course.code} • ${course.instructor}</p>
+                        </div>
+                        <div class="course-progress" style="flex:1;">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width:${en.progress}%;"></div>
+                            </div>
+                            <div class="progress-text">${en.progress}% Complete</div>
+                        </div>
+                        <button class="btn btn-sm btn-primary" onclick="router.navigate('course', ${course.id})">Continue</button>
+                    </div>
+                `;
+            }).join("");
+            document.getElementById("statCompleted").textContent = completed;
+            document.getElementById("statAvg").textContent = enrollments.length > 0 ? Math.round(totalProgress / enrollments.length) + "%" : "0%";
+        }
+
+        function renderCatalog() {
+            const user = App.getCurrentUser();
+            const enrolledIds = App.getEnrollments(user.id).map(e => e.courseId);
+            const courses = App.getCourses().filter(c => c.published);
+            const container = document.getElementById("catalogList");
+            container.innerHTML = courses.map(c => {
+                const alreadyEnrolled = enrolledIds.includes(c.id);
+                return `
+                    <div class="course-card">
+                        <div class="course-image">${c.image}</div>
+                        <div class="course-content">
+                            <div class="course-meta">
+                                <h3>${c.title}</h3>
+                                <span class="course-badge">${c.level}</span>
+                            </div>
+                            <p style="color:var(--gray);font-size:0.9rem;margin-bottom:1rem;">${c.description}</p>
+                            <div class="course-footer">
+                                <span class="course-price">${App.formatCurrency(c.price)}</span>
+                                ${alreadyEnrolled
+                                    ? '<button class="btn btn-sm btn-secondary" disabled>Enrolled</button>'
+                                    : `<button class="btn btn-sm btn-primary" onclick="enrollIn(${c.id})">Enroll</button>`}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function enrollIn(courseId) {
+            const user = App.getCurrentUser();
+            if (App.enroll(user.id, courseId)) {
+                App.showAlert("authAlert", "Successfully enrolled!", "success");
+                setTimeout(() => renderSection("catalog"), 1000);
+            } else {
+                App.showAlert("authAlert", "Already enrolled in this course.", "error");
+            }
+        }
+
+        function renderGrades() {
+            const user = App.getCurrentUser();
+            const enrollments = App.getEnrollments(user.id);
+            const container = document.getElementById("gradesBody");
+            container.innerHTML = enrollments.map(en => {
+                const course = App.getCourse(en.courseId);
+                if (!course) return "";
+                const status = en.progress >= 100 ? "Completed" : en.progress > 0 ? "In Progress" : "Not Started";
+                let badgeClass = "inactive";
+                if (status === "Completed") badgeClass = "success";
+                else if (status === "In Progress") badgeClass = "warning";
+                return `
+                    <tr>
+                        <td>${course.title}</td>
+                        <td>${en.progress}%</td>
+                        <td>${en.grade || "-"}</td>
+                        <td><span class="badge badge-${badgeClass}">${status}</span></td>
+                    </tr>
+                `;
+            }).join("");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMIU University | CMS + LMS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left"><span>📞 (021) 111-11-1885</span><span>✉️ info@smiu.edu.pk</span></div>
+            <div class="top-bar-right"><a href="lms.html">LMS</a>
+                <a href="#">CMS</a>
+                <a href="#">Library</a>
+                <a href="#">Careers</a></div>
+        </div>
+    </div>
+    <header class="header">
+        <nav class="navbar container" aria-label="Main navigation">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon">S</div>
+                <span>My Schoolversity</span>
+            </a>
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-controls="navLinks" aria-expanded="false">Menu</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+                <li><a href="about.html">About ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="about.html">History</a></li>
+                        <li><a href="#">VC Message</a></li>
+                        <li><a href="#">Statuary Bodies</a></li>
+                    </ul>
+                </li>
+                <li><a href="departments.html">Departments ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">Computer Science</a></li>
+                        <li><a href="#">Business Admin</a></li>
+                        <li><a href="#">Environmental Sciences</a></li>
+                    </ul>
+                </li>
+                <li><a href="admissions.html">Admissions</a></li>
+                <li><a href="lms.html">LMS</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+            <div class="nav-actions" id="navActions">
+                <a href="login.html" class="btn btn-sm btn-outline">Sign In</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="container">
+            <div class="hero-content">
+                <h1 id="hero-title">My Schoolversity</h1>
+                <p>A chartered School duly recognized by the Higher Education Commission of Pakistan. One of the oldest institutions in South Asia, established in 2026.</p>
+                <div class="hero-actions">
+                    <a href="admissions.html" class="btn btn-primary">Apply Now</a>
+                    <a href="lms.html" class="btn btn-outline">Explore LMS</a>
+                </div>
+                <ul class="hero-stats">
+                    <li><strong>2026</strong> Founded</li>
+                    <li><strong>11+</strong> Departments</li>
+                    <li><strong>BSEK</strong> Recognized</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>About Our Schoolversity</h2>
+                <p>Dedicated to excellence in education since 1885.</p>
+            </div>
+            <div class="welcome-card">
+                <div class="about-slider" role="group" aria-label="University photo gallery">
+                    <div class="about-slider-images">
+                        <img src="img/09063561-1bb1-46ca-b071-f28d964dc00e.webp" alt="University gallery photo 1">
+                        <img src="img/0d890593-6d0f-4b77-bb43-62c068d4e938.webp" alt="University gallery photo 2" loading="lazy" hidden>
+                        <img src="img/15cadbf2-a7fd-4eef-af8e-3fd3df076d61.webp" alt="University gallery photo 3" loading="lazy" hidden>
+                        <img src="img/546e3dc6-c01e-414f-83b6-5ee5f465661b.webp" alt="University gallery photo 4" loading="lazy" hidden>
+                        <img src="img/8c273fbb-efa7-4057-a919-f0ba32f02c00.webp" alt="University gallery photo 5" loading="lazy" hidden>
+                        <img src="img/edeab576-4f2c-4816-93a1-c81b10e698e2.webp" alt="University gallery photo 6" loading="lazy" hidden>
+                    </div>
+                    <div class="about-slider-progress" aria-hidden="true"></div>
+                    <div class="about-slider-controls" hidden>
+                        <button type="button" class="btn btn-sm btn-outline" id="aboutPrevious" aria-label="Previous photo">←</button>
+                        <span id="aboutSlideStatus" role="status">1 / 6</span>
+                        <button type="button" class="btn btn-sm btn-outline" id="aboutNext" aria-label="Next photo">→</button>
+                        <button type="button" class="btn btn-sm btn-outline" id="aboutAutoplay">Pause slideshow</button>
+                    </div>
+                </div>
+                <div class="welcome-content">
+                    <h2>Welcome to My Schoolversity</h2>
+                    <p>My Schoolversity is a chartered School duly recognized by the Higher Education Commission of Pakistan. It is one of the oldest institutions in South Asia, which started as a school in 1885, became a college in 1943, and a university in February 2012.</p>
+                    <p>Our CMS + LMS platform provides comprehensive course management, student enrollment, progress tracking, and content publishing capabilities for modern education.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="home-columns container">
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Departments</h2>
+                <p>Academic departments offering diverse programs.</p>
+            </div>
+            <div class="departments-grid" id="departmentsGrid"></div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Latest News</h2>
+                <p>Stay updated with university events and announcements.</p>
+            </div>
+            <div class="news-grid" id="newsGrid"></div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="news.html" class="btn btn-outline">View All News</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Quick Links</h2>
+                <p>Important resources for students and faculty.</p>
+            </div>
+            <div class="cards-grid">
+                <details class="info-card" name="quick-links">
+                    <summary>🎓 LMS Portal</summary>
+                    <p>Learning Management System for course access and progress tracking.</p>
+                    <a href="lms.html" class="btn btn-sm btn-primary">Access LMS</a>
+                </details>
+                <details class="info-card" name="quick-links">
+                    <summary>📄 CMS Portal</summary>
+                    <p>Content Management System for pages and publications.</p>
+                    <a href="#" class="btn btn-sm btn-primary">Access CMS</a>
+                </details>
+                <details class="info-card" name="quick-links">
+                    <summary>📚 Library</summary>
+                    <p>Digital library resources and research materials.</p>
+                    <a href="#" class="btn btn-sm btn-primary">Visit Library</a>
+                </details>
+                <details class="info-card" name="quick-links">
+                    <summary>💼 Careers</summary>
+                    <p>Job opportunities and career placement services.</p>
+                    <a href="#" class="btn btn-sm btn-primary">Explore Careers</a>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    </div>
+
+    <section class="section faculty-section" aria-labelledby="faculty-title">
+        <div class="container">
+            <div class="section-header">
+                <h2 id="faculty-title">Our Faculty</h2>
+                <p>Illustrative faculty profiles</p>
+            </div>
+            <div class="faculty-grid">
+                <article class="faculty-card">
+                    <img src="img/faculty-1.jpg" alt="" loading="lazy" width="480" height="480">
+                    <div class="faculty-card-content">
+                        <h3>Ayesha Siddiqui</h3>
+                        <p><strong>Subject</strong> Computer Science</p>
+                        <p><strong>Qualification</strong> PhD in Computer Science</p>
+                    </div>
+                </article>
+                <article class="faculty-card">
+                    <img src="img/faculty-2.jpg" alt="" loading="lazy" width="480" height="480">
+                    <div class="faculty-card-content">
+                        <h3>Bilal Ahmed</h3>
+                        <p><strong>Subject</strong> Mathematics</p>
+                        <p><strong>Qualification</strong> MPhil in Mathematics</p>
+                    </div>
+                </article>
+                <article class="faculty-card">
+                    <img src="img/faculty-3.jpg" alt="" loading="lazy" width="480" height="480">
+                    <div class="faculty-card-content">
+                        <h3>Maryam Khan</h3>
+                        <p><strong>Subject</strong> Environmental Science</p>
+                        <p><strong>Qualification</strong> PhD in Environmental Science</p>
+                    </div>
+                </article>
+                <article class="faculty-card">
+                    <img src="img/faculty-4.jpg" alt="" loading="lazy" width="480" height="480">
+                    <div class="faculty-card-content">
+                        <h3>Hamza Ali</h3>
+                        <p><strong>Subject</strong> Business Studies</p>
+                        <p><strong>Qualification</strong> MBA in Finance</p>
+                    </div>
+                </article>
+                <article class="faculty-card">
+                    <img src="img/faculty-5.jpg" alt="" loading="lazy" width="480" height="480">
+                    <div class="faculty-card-content">
+                        <h3>Sana Malik</h3>
+                        <p><strong>Subject</strong> English Literature</p>
+                        <p><strong>Qualification</strong> MPhil in English Literature</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section ceo-section" aria-labelledby="ceo-title">
+        <div class="container">
+            <div class="ceo-card">
+                <div>
+                    <h2 id="ceo-title">Office of the CEO</h2>
+                    <p>University Leadership</p>
+                </div>
+                <div class="ceo-content">
+                    <p>Our leadership supports quality teaching, student development, and an inclusive learning environment across the university.</p>
+                    <a href="about.html" class="btn btn-outline">About the University</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>SMIU University</h3>
+                    <address>
+                        <p>Korangi Road, Karachi-74000, Pakistan.</p>
+                        <a href="tel:+9221111111885">(021) 111-11-1885</a>
+                        <a href="mailto:info@smiu.edu.pk">info@smiu.edu.pk</a>
+                    </address>
+                </div>
+                <div>
+                    <h3>Academics</h3>
+                    <ul>
+                        <li><a href="departments.html">Departments</a></li>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="lms.html">LMS Portal</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>University</h3>
+                    <ul>
+                        <li><a href="about.html">About SMIU University</a></li>
+                        <li><a href="news.html">Latest News</a></li>
+                        <li><a href="login.html">Sign In</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SMIU University. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script src="router.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            App.load();
+            const mobileBtn = document.getElementById("mobileMenuBtn");
+            const navLinks = document.getElementById("navLinks");
+            mobileBtn.addEventListener("click", () => {
+                const expanded = navLinks.classList.toggle("active");
+                mobileBtn.setAttribute("aria-expanded", String(expanded));
+            });
+            renderDepartments();
+            renderNews();
+            updateNavAuth();
+            revealSectionsOnScroll();
+            setupAboutSlider();
+        });
+
+        function setupAboutSlider() {
+            const slides = document.querySelectorAll(".about-slider-images img");
+            const controls = document.querySelector(".about-slider-controls");
+            const status = document.getElementById("aboutSlideStatus");
+            const autoplayButton = document.getElementById("aboutAutoplay");
+            const progress = document.querySelector(".about-slider-progress");
+            const gallery = document.querySelector(".about-slider-images");
+            const slider = gallery.closest(".about-slider");
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+            const slideDuration = 5000;
+            let current = 0;
+            let hovered = false;
+            let manualPlay = false;
+            let hoverPaused = false;
+            let timer;
+
+            function isPlaying() {
+                return !document.hidden && (manualPlay || (hovered && !hoverPaused && !reducedMotion.matches));
+            }
+
+            function showSlides() {
+                slides.forEach((slide, index) => {
+                    const offset = (index - current + slides.length + 2) % slides.length - 2;
+                    slide.dataset.offset = offset;
+                    slide.hidden = false;
+                    slide.setAttribute("aria-hidden", String(offset !== 0));
+                });
+                status.textContent = `${current + 1} / ${slides.length}`;
+            }
+
+            function moveSlide(step) {
+                current = (current + step + slides.length) % slides.length;
+                showSlides();
+                restartProgress();
+            }
+
+            function restartProgress() {
+                progress.getAnimations().forEach((animation) => animation.cancel());
+                if (isPlaying() && !reducedMotion.matches) {
+                    progress.animate(
+                        [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+                        { duration: slideDuration, fill: "forwards" }
+                    );
+                }
+            }
+
+            function scheduleAutoplay() {
+                clearInterval(timer);
+                if (isPlaying()) {
+                    timer = setInterval(() => moveSlide(1), slideDuration);
+                }
+                restartProgress();
+                autoplayButton.textContent = isPlaying() ? "Pause slideshow" : "Play slideshow";
+                status.setAttribute("aria-live", isPlaying() ? "off" : "polite");
+            }
+
+            function selectSlide(step) {
+                if (step === 0) return;
+                moveSlide(step);
+                scheduleAutoplay();
+            }
+
+            slides.forEach((slide) => {
+                slide.addEventListener("click", () => selectSlide(Number(slide.dataset.offset)));
+            });
+            showSlides();
+            document.getElementById("aboutPrevious").addEventListener("click", () => selectSlide(-1));
+            document.getElementById("aboutNext").addEventListener("click", () => selectSlide(1));
+            autoplayButton.addEventListener("click", () => {
+                manualPlay = !isPlaying();
+                hoverPaused = !manualPlay && hovered;
+                scheduleAutoplay();
+            });
+            slider.addEventListener("pointerenter", (event) => {
+                if (event.pointerType !== "mouse") return;
+                hovered = true;
+                scheduleAutoplay();
+            });
+            slider.addEventListener("pointerleave", () => {
+                hovered = false;
+                hoverPaused = false;
+                scheduleAutoplay();
+            });
+            document.addEventListener("visibilitychange", scheduleAutoplay);
+            reducedMotion.addEventListener("change", () => {
+                if (reducedMotion.matches) manualPlay = false;
+                scheduleAutoplay();
+            });
+            controls.hidden = false;
+            scheduleAutoplay();
+        }
+
+        function revealSectionsOnScroll() {
+            if (!("IntersectionObserver" in window)) return;
+
+            const sections = document.querySelectorAll(".hero ~ .section, .home-columns > .section, .hero ~ .footer");
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(({ target, isIntersecting }) => {
+                    if (isIntersecting) {
+                        target.classList.remove("reveal-pending");
+                        observer.unobserve(target);
+                    }
+                });
+            });
+
+            sections.forEach((section) => {
+                if (section.getBoundingClientRect().top >= window.innerHeight) {
+                    section.classList.add("reveal-pending");
+                    observer.observe(section);
+                }
+            });
+        }
+
+        function renderDepartments() {
+            const container = document.getElementById("departmentsGrid");
+            const depts = App.getDepartments();
+            container.innerHTML = depts.map(d => `
+                <div class="dept-card" onclick="location.href='departments.html?id=${d.id}'">
+                    <span class="dept-icon">${d.icon}</span>
+                    <h3>${d.name}</h3>
+                    <p>${d.description}</p>
+                </div>
+            `).join("");
+        }
+
+        function renderNews() {
+            const container = document.getElementById("newsGrid");
+            const news = App.getNews().filter(n => n.published);
+            container.innerHTML = news.map(n => `
+                <div class="news-card">
+                    <div class="news-image">📰</div>
+                    <div class="news-content">
+                        <div class="news-meta">${n.date}</div>
+                        <h3>${n.title}</h3>
+                        <p>${n.excerpt}</p>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function updateNavAuth() {
+            const actions = document.getElementById("navActions");
+            const user = App.getCurrentUser();
+            if (user) {
+                actions.innerHTML = `
+                    <a href="dashboard.html" class="btn btn-sm btn-outline">Dashboard</a>
+                    <button class="btn btn-sm btn-danger" onclick="App.logout()">Sign Out</button>
+                `;
+            } else {
+                actions.innerHTML = '<a href="login.html" class="btn btn-sm btn-outline">Sign In</a>';
+            }
+        }
+    </script>
+    </body>
+</html>

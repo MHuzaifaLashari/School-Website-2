@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | My Schoolversity</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">s
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left"><span>📞 (021) 111-11-1885</span><span>✉️ info@smiu.edu.pk</span></div>
+            <div class="top-bar-right"><a href="index.html">Home</a></div>
+        </div>
+    </div>
+    <header class="header">
+        <nav class="navbar container">
+            <a href="index.html" class="nav-logo"><div class="logo-icon">S</div><span>SMIU University</span></a>
+        </nav>
+    </header>
+    <section class="auth-page">
+        <div class="auth-card">
+            <h2>Welcome Back</h2>
+            <div id="authAlert"></div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" class="form-control" required placeholder="admin@smiu.edu.pk">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" class="form-control" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+            </form>
+            <div class="auth-divider">Or</div>
+            <a href="register.html" class="btn btn-outline" style="width: 100%;">Create Account</a>
+            <div class="auth-footer">
+                <p style="margin-bottom:0.5rem;"><strong>Demo accounts:</strong></p>
+                <p style="font-size:0.8rem; color:var(--gray); margin-bottom:0.25rem;">admin@smiu.edu.pk / admin123</p>
+                <p style="font-size:0.8rem; color:var(--gray); margin-bottom:0.25rem;">student@smiu.edu.pk / student123</p>
+                <p style="font-size:0.8rem; color:var(--gray);">instructor@smiu.edu.pk / instructor123</p>
+            </div>
+        </div>
+    </section>
+    <script src="app.js"></script>
+    <script src="router.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            App.load();
+            const form = document.getElementById("loginForm");
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const email = document.getElementById("loginEmail").value;
+                const password = document.getElementById("loginPassword").value;
+                if (App.authenticate(email, password)) {
+                    const user = App.getCurrentUser();
+                    if (user.role === "admin") window.location.href = "admin.html";
+                    else window.location.href = "dashboard.html";
+                } else {
+                    App.showAlert("authAlert", "Invalid email or password.", "error");
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admissions | SMIU University</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left"><span>📞 (021) 111-11-1885</span><span>✉️ info@smiu.edu.pk</span></div>
+            <div class="top-bar-right"><a href="lms.html">LMS</a>
+                <a href="#">CMS</a>
+                <a href="#">Library</a>
+                <a href="#">Careers</a></div>
+        </div>
+    </div>
+    <header class="header">
+        <nav class="navbar container">
+            <a href="index.html" class="nav-logo"><div class="logo-icon">S</div><span>SMIU University</span></a>
+            <div class="nav-actions" id="navActions"></div>
+        </nav>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Admissions</h2>
+                <p>Join our academic community.</p>
+            </div>
+            <div class="cards-grid">
+                <div class="info-card">
+                    <h3>Undergraduate Programs</h3>
+                    <p>Bachelor's degrees in Business Administration, Computer Science, Software Engineering, and more.</p>
+                    <a href="#" class="btn btn-sm btn-primary">Apply</a>
+                </div>
+                <div class="info-card">
+                    <h3>Graduate Programs</h3>
+                    <p>Master's degrees in specialized fields with research opportunities.</p>
+                    <a href="#" class="btn btn-sm btn-primary">Apply</a>
+                </div>
+                <div class="info-card">
+                    <h3>Postgraduate Programs</h3>
+                    <p>PhD and advanced research programs for doctoral candidates.</p>
+                    <a href="#" class="btn btn-sm btn-primary">Apply</a>
+                </div>
+                <div class="info-card">
+                    <h3>Admission Portal</h3>
+                    <p>Online application system for all programs. Check merit lists and schedules.</p>
+                    <a href="#" class="btn btn-sm btn-primary">Portal</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="app.js"></script>
+    <script src="router.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            App.load();
+            const actions = document.getElementById("navActions");
+            const user = App.getCurrentUser();
+            if (user) {
+                actions.innerHTML = `
+                    <a href="dashboard.html" class="btn btn-sm btn-outline">Dashboard</a>
+                    <button class="btn btn-sm btn-danger" onclick="App.logout()">Sign Out</button>
+                `;
+            } else {
+                actions.innerHTML = '<a href="login.html" class="btn btn-sm btn-outline">Sign In</a>';
+            }
+        });
+    </script>
+</body>
+</html>

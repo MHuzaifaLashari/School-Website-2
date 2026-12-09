@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses | University</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar container">
+            <a href="#" class="nav-logo" onclick="router.navigate('home')">
+                <div class="logo-icon">U</div>
+                <span>University</span>
+            </a>
+            <div class="nav-actions" id="navActions"></div>
+        </nav>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="admin-actions">
+                <h2 style="font-size:1.5rem; margin:0;">Course Catalog</h2>
+                <a href="#" class="btn btn-outline" onclick="router.navigate('home')">← Back to Home</a>
+            </div>
+            <div class="course-grid" id="coursesGrid"></div>
+        </div>
+    </section>
+
+    <script src="app.js"></script>
+    <script src="router.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            App.load();
+            updateNav();
+            renderCourses();
+        });
+
+        function updateNav() {
+            const actions = document.getElementById("navActions");
+            const user = App.getCurrentUser();
+            if (user) {
+                actions.innerHTML = `
+                    <a href="#" class="btn btn-sm btn-outline" onclick="router.navigate('dashboard')">Dashboard</a>
+                    <button class="btn btn-sm btn-danger" onclick="App.logout()">Sign Out</button>
+                `;
+            } else {
+                actions.innerHTML = '<a href="#" class="btn btn-sm btn-outline" onclick="router.navigate(\'login\')">Sign In</a>';
+            }
+        }
+
+        function renderCourses() {
+            const container = document.getElementById("coursesGrid");
+            const courses = App.getCourses().filter(c => c.published);
+            if (courses.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-icon">📭</div><p>No courses available.</p></div>';
+                return;
+            }
+            container.innerHTML = courses.map(c => `
+                <div class="course-card">
+                    <div class="course-image">${c.image}</div>
+                    <div class="course-content">
+                        <div class="course-meta">
+                            <h3>${c.title}</h3>
+                            <span class="course-badge">${c.level}</span>
+                        </div>
+                        <p style="color:var(--gray);font-size:0.9rem;margin-bottom:1rem;">${c.description}</p>
+                        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.85rem;color:var(--gray);margin-bottom:0.75rem;">
+                            <span>${c.instructor}</span>
+                            <span>${c.duration}</span>
+                        </div>
+                        <div class="course-footer">
+                            <span class="course-price">${App.formatCurrency(c.price)}</span>
+                            <button class="btn btn-sm btn-primary" onclick="router.navigate('course', ${c.id})">View Details</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+    </script>
+</body>
+</html>
